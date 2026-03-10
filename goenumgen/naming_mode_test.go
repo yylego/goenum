@@ -1,0 +1,36 @@
+package goenumgen_test
+
+import (
+	"testing"
+
+	"github.com/yylego/goenum/goenumgen"
+	"github.com/yylego/runpath/runtestpath"
+)
+
+func TestGenerateAction(t *testing.T) {
+	goenumgen.Generate(&goenumgen.Config[string]{
+		Type:       "NamingModeEnum",
+		Name:       "NamingMode",
+		BasicValue: "Naming",
+		DelimValue: "-",
+		Options: []*goenumgen.EnumOption[string]{
+			{
+				Name:        "Prefix",
+				OptionValue: "Prefix",
+			},
+			{
+				Name:        "Suffix",
+				OptionValue: "Suffix",
+			},
+			{
+				Name:        "Middle",
+				OptionValue: "Middle",
+			},
+			{
+				Name:        "Single",
+				OptionValue: "Single",
+			},
+		},
+		NamingMode: goenumgen.NamingMode.Suffix(),
+	}, runtestpath.SrcPath(t))
+}
