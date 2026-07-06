@@ -15,15 +15,15 @@ func TestEnums(t *testing.T) {
 
 	// Use enum.Enums methods for lookup and validation
 	// 使用 enum.Enums 方法进行查找和验证
-	_, ok := enums.Status.Enums().Lookup(enums.Status.OK())
+	_, ok := enums.Status.Enums().Get(enums.Status.OK())
 	require.True(t, ok)
 
-	_, ok = enums.Status.Enums().Lookup(enums.Status.WA())
+	_, ok = enums.Status.Enums().Get(enums.Status.WA())
 	require.True(t, ok)
 
 	// List all enum values
 	// 列出所有枚举值
-	codes := enums.Status.Enums().List()
+	codes := enums.Status.Enums().ListCodes()
 	require.Len(t, codes, 2)
 	require.Contains(t, codes, enums.Status.OK())
 	require.Contains(t, codes, enums.Status.WA())

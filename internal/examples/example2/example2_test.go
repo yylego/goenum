@@ -13,18 +13,18 @@ func TestEnums(t *testing.T) {
 	t.Log(enums.Action.Close())
 	t.Log(enums.Action.Enums())
 
-	_, ok := enums.Action.Enums().Lookup(enums.Action.Start())
+	_, ok := enums.Action.Enums().Get(enums.Action.Start())
 	require.True(t, ok)
 
-	_, ok = enums.Action.Enums().Lookup(enums.Action.Close())
+	_, ok = enums.Action.Enums().Get(enums.Action.Close())
 	require.True(t, ok)
 
-	_, ok = enums.Action.Enums().Lookup(enums.Action.Pause())
+	_, ok = enums.Action.Enums().Get(enums.Action.Pause())
 	require.True(t, ok)
 
-	_, ok = enums.Action.Enums().Lookup(enums.Action.Reset())
+	_, ok = enums.Action.Enums().Get(enums.Action.Reset())
 	require.True(t, ok)
 
-	codes := enums.Action.Enums().List()
+	codes := enums.Action.Enums().ListCodes()
 	require.Len(t, codes, 4)
 }

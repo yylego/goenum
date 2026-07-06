@@ -1,5 +1,5 @@
 // Package goenum: Go enumeration code generation and type safe enum utilities
-// Auto generates enum types with compile-time type safety guarantees
+// Auto generates enum types with compile-time type checks
 // Integrates with github.com/yylego/enum package for collection management
 // Enables efficient enum validation with map-based lookup
 //
@@ -16,7 +16,7 @@ import "github.com/yylego/enum"
 //
 // Enum 是 enum.Enum 的类型别名，使用 MetaNone 元数据
 // 将泛型签名从两个类型参数简化为一个
-type Enum[enumCode comparable] = enum.Enum[enumCode, *enum.MetaNone]
+type Enum[C comparable] = enum.Enum[C, *enum.MetaNone]
 
 // NewEnum creates a new Enum instance with Go native enum
 // Wraps enum.NewEnum for convenience
@@ -32,7 +32,7 @@ func NewEnum[C comparable](code C) *Enum[C] {
 //
 // Enums 是 enum.Enums 的类型别名，使用 MetaNone 元数据
 // 将泛型签名从两个类型参数简化为一个
-type Enums[enumCode comparable] = enum.Enums[enumCode, *enum.MetaNone]
+type Enums[C comparable] = enum.Enums[C, *enum.MetaNone]
 
 // NewEnums creates a new Enums collection from the given Enum instances
 // Wraps enum.NewEnums for convenience

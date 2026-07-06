@@ -16,6 +16,7 @@ Go 枚举代码生成工具，让不同业务领域可以共享 OK、ERROR、PEN
 ## 英文文档
 
 [ENGLISH README](README.md)
+
 <!-- TEMPLATE (ZH) END: LANGUAGE NAVIGATION -->
 
 ## 功能特性
@@ -136,6 +137,7 @@ allStatuses := PackageStatus.Enums().List()
 ✅ **编译时安全** - 不可能混用不同领域的枚举
 
 ## 多语言支持
+
 GOENUM 支持使用多种语言生成枚举：
 
 ```go

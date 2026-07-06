@@ -23,7 +23,7 @@ import (
 )
 
 // Config represents the complete configuration for enum generation
-// Contains all settings needed to generate type safe enum code
+// Contains the settings needed to generate type safe enum code
 // Supports generic types and flexible naming pattern configuration
 //
 // Config 代表枚举生成的完整配置
@@ -33,7 +33,7 @@ type Config[T comparable] struct {
 	Type       string           // Type name for generated enum // 生成枚举的类型名
 	Name       string           // Base enum element name // 基本枚举元素名
 	BasicValue T                // Basic string like "Status" in "StatusOK" "StatusNotFound" // 基本字符串如 "StatusOK" "StatusNotFound" 中的 "Status"
-	DelimValue T                // Delimiter like "-" to get "status-ok" "status-wa" // 分隔符如 "-" 用于生成 "status-ok" "status-wa"
+	DelimValue T                // Join string like "-" to get "status-ok" "status-wa" // 分隔符如 "-" 用于生成 "status-ok" "status-wa"
 	Options    []*EnumOption[T] // Enum option definitions // 枚举选项定义
 	NamingMode NamingModeEnum   // Naming pattern mode // 命名模式
 }
@@ -53,7 +53,7 @@ type EnumOption[T comparable] struct {
 // Generate creates enum code file with complete package structure
 // Auto detects package name and imports required dependencies
 // Formats generated code and writes to specified file path
-// Ensures file permissions and handles potential issues
+// Ensures file permissions and handles write issues
 //
 // Generate 创建具有完整包结构的枚举代码文件
 // 自动检测包名并导入所需依赖
@@ -64,7 +64,7 @@ func Generate[T comparable](config *Config[T], path string) {
 	// 创建代码生成的打印上下文
 	ptx := printgo.NewPTX()
 
-	// Add generation header comments
+	// Add the generation notice comments
 	// 添加生成头部注释
 	ptx.Println("// Code generated using goenumgen. DO NOT EDIT.")
 	ptx.Println("// This file was auto generated via github.com/yylego/goenum")
@@ -87,7 +87,7 @@ func Generate[T comparable](config *Config[T], path string) {
 	must.Done(os.WriteFile(path, code, 0644))
 }
 
-// GenerateCode creates the actual enum implementation code
+// GenerateCode creates the enum implementation code
 // Builds type definitions, constants, and enum collection method
 // Supports multiple naming modes for value generation
 // Returns formatted Go code for compilation
@@ -98,6 +98,8 @@ func Generate[T comparable](config *Config[T], path string) {
 // 返回格式化的 Go 代码用于编译
 func GenerateCode[T comparable](config *Config[T]) string {
 	ptx := printgo.NewPTX()
+	// BasicValue is a Go constant, so its type is a basic kind such as string / int
+	// BasicValue 是 Go 常量，其类型必是 string / int 这类基本种类
 	ptx.Println("type", config.Type, reflect.TypeOf(config.BasicValue).String())
 	ptx.Println("const", config.Name, "=", config.Type, "(", utils.CodeString(config.BasicValue), ")")
 	for _, op := range config.Options {
@@ -111,9 +113,7 @@ func GenerateCode[T comparable](config *Config[T]) string {
 			ptx.Println("return", utils.CodeString(config.BasicValue), "+", utils.CodeString(op.OptionValue), "+", utils.CodeString(config.DelimValue))
 		case NamingMode.Single():
 			ptx.Println("return", utils.CodeString(op.OptionValue))
-		case NamingMode: // use this value as default is also right
-			ptx.Println("return", utils.CodeString(op.OptionValue))
-		default:
+		default: // Single and an unset mode both emit the raw option value
 			ptx.Println("return", utils.CodeString(op.OptionValue))
 		}
 		ptx.Println("}")

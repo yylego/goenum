@@ -13,15 +13,15 @@ func TestEnums(t *testing.T) {
 	t.Log(goenumgen.NamingMode.Suffix())
 	t.Log(goenumgen.NamingMode.Enums())
 
-	_, ok := goenumgen.NamingMode.Enums().Lookup(goenumgen.NamingMode.Middle())
+	_, ok := goenumgen.NamingMode.Enums().Get(goenumgen.NamingMode.Middle())
 	require.True(t, ok)
 
-	_, ok = goenumgen.NamingMode.Enums().Lookup(goenumgen.NamingMode.Single())
+	_, ok = goenumgen.NamingMode.Enums().Get(goenumgen.NamingMode.Single())
 	require.True(t, ok)
 
-	_, ok = goenumgen.NamingMode.Enums().Lookup(goenumgen.NamingMode.Suffix())
+	_, ok = goenumgen.NamingMode.Enums().Get(goenumgen.NamingMode.Suffix())
 	require.True(t, ok)
 
-	codes := goenumgen.NamingMode.Enums().List()
+	codes := goenumgen.NamingMode.Enums().ListCodes()
 	require.Len(t, codes, 4)
 }

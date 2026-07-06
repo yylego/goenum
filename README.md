@@ -16,6 +16,7 @@ Go enum code generation that enables different business domains to share common 
 ## CHINESE README
 
 [中文说明](README.zh.md)
+
 <!-- TEMPLATE (EN) END: LANGUAGE NAVIGATION -->
 
 ## Features
